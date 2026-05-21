@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --sage: #7A9E8E;
+    --sage-dark: #4E7A68;
+    --sage-light: #C4D9D1;
+    --gold: #C4965A;
+    --gold-light: #EDD9BB;
+    --text-dark: #2C2820;
+    --text-mid: #5C5248;
+    --text-light: #9C9088;
+    --border: rgba(122,158,142,0.2);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--sage-dark);
+    letter-spacing: 0.02em;
+  }
+  .nav-brand span { color: var(--gold); }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sage-dark); }
+  .nav-cta {
+    background: var(--sage-dark);
+    color: #fff !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+  }
+  .nav-cta:hover { background: var(--sage) !important; color: #fff !important; }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 88vh;
+    align-items: center;
+  }
+  .hero-left {
+    padding: 5rem 3rem 5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--gold-light);
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 50px;
+    width: fit-content;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--text-dark);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--sage-dark);
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    font-weight: 300;
+    max-width: 400px;
+    line-height: 1.8;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+  .btn-primary {
+    background: var(--sage-dark);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.1s;
+    cursor: pointer;
+    border: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--sage); }
+  .btn-outline {
+    background: transparent;
+    color: var(--sage-dark);
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    border: 1.5px solid var(--sage-dark);
+    transition: all 0.2s;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--sage-dark); color: #fff; }
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    margin-top: 0.5rem;
+  }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--sage-dark);
+  }
+  .hero-stat-label {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-top: 0.1rem;
+  }
+
+  .hero-right {
+    background: linear-gradient(145deg, var(--sage-light) 0%, var(--sage) 100%);
+    height: 100%;
+    min-height: 88vh;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-illustration {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .doctor-silhouette {
+    width: 300px;
+    height: 450px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 60% 60% 0 0;
+    position: relative;
+  }
+  .hero-card-float {
+    position: absolute;
+    bottom: 3rem;
+    left: -2rem;
+    background: var(--warm-white);
+    border-radius: 16px;
+    padding: 1.2rem 1.5rem;
+    width: 220px;
+    box-shadow: 0 8px 32px rgba(78,122,104,0.15);
+  }
+  .hero-card-float .label {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+  .hero-card-float .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--text-dark);
+  }
+  .hero-card-float .dot {
+    width: 8px; height: 8px;
+    background: #6bbf99;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+  }
+  .circle-deco {
+    position: absolute;
+    top: 2rem; right: 2rem;
+    width: 120px; height: 120px;
+    border: 2px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+  }
+  .circle-deco2 {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    width: 150px; height: 150px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+  }
+  .wavy-lines {
+    position: absolute;
+    bottom: 5rem;
+    right: 2rem;
+    opacity: 0.2;
+  }
+
+  /* ABOUT */
+  .section { padding: 5rem 5rem; }
+  .section-alt { background: var(--warm-white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .about-img-block {
+    position: relative;
+  }
+  .about-img-placeholder {
+    background: var(--sage-light);
+    border-radius: 24px;
+    aspect-ratio: 3/4;
+    max-width: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .about-img-placeholder svg { opacity: 0.4; }
+  .about-tag {
+    position: absolute;
+    bottom: -1.5rem;
+    right: 0;
+    background: var(--gold);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.7rem 1.2rem;
+    border-radius: 12px;
+  }
+  .section-label {
+    font-size: 0.78rem;
+    color: var(--sage);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 400;
+    line-height: 1.25;
+    margin-bottom: 1.2rem;
+  }
+  .section-title em { font-style: italic; color: var(--sage-dark); }
+  .about-text { color: var(--text-mid); font-weight: 300; margin-bottom: 1.2rem; }
+  .credential-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-top: 1.5rem;
+  }
+  .credential-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    font-size: 0.92rem;
+    color: var(--text-mid);
+  }
+  .cred-icon {
+    width: 20px; height: 20px;
+    background: var(--sage-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .cred-icon::after {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--sage-dark);
+    border-radius: 50%;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .service-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.8rem 1.5rem;
+    transition: border-color 0.2s, transform 0.15s;
+    cursor: default;
+  }
+  .service-card:hover {
+    border-color: var(--sage);
+    transform: translateY(-3px);
+  }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--sage-light);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 22px;
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .service-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; }
+
+  /* HOURS */
+  .hours-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+  .hours-table { width: 100%; }
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .day-name { font-size: 0.92rem; color: var(--text-mid); font-weight: 400; }
+  .day-name.closed { color: var(--text-light); }
+  .day-hours { font-size: 0.9rem; font-weight: 500; color: var(--text-dark); }
+  .day-hours.closed { color: var(--text-light); font-weight: 400; font-style: italic; }
+  .hours-badge {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    background: #e8f5ef;
+    color: #3a8a60;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    margin-bottom: 1.2rem;
+  }
+  .hours-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: #3a8a60;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .info-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+  }
+  .info-row {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+  .info-row:last-child { margin-bottom: 0; }
+  .info-icon {
+    width: 36px; height: 36px;
+    background: var(--sage-light);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+  .info-row-content .info-label {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.2rem;
+  }
+  .info-row-content .info-value {
+    font-size: 0.92rem;
+    color: var(--text-dark);
+    font-weight: 400;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.5);
+    padding: 2.5rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.83rem;
+  }
+  footer .brand {
+    font-family: 'Playfair Display', serif;
+    color: rgba(255,255,255,0.8);
+    font-size: 1rem;
+  }
+  footer a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+  }
+  footer a:hover { color: rgba(255,255,255,0.7); }
+  footer .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 800px) {
+    nav .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 300px; }
+    .section { padding: 3rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .hours-grid { grid-template-columns: 1fr; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Dra. <span>Sarah Mitchell</span></div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre mí</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#horarios">Horarios</a></li>
+    <li><a href="./login" class="nav-cta">Solicitar cita</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Cardiología clínica · San Juan, PR</div>
+    <h1>Cuidando tu<br>corazón con<br><em>dedicación</em></h1>
+    <p class="hero-desc">
+      Atención cardiovascular personalizada, basada en evidencia científica y con un enfoque humano y cercano.
+    </p>
+    <div class="hero-actions">
+      <a href="./login" class="btn-primary">Solicitar cita</a>
+      <a href="#sobre" class="btn-outline">Conoce más</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">15+</div>
+        <div class="hero-stat-label">Años de experiencia</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">2,000+</div>
+        <div class="hero-stat-label">Pacientes atendidos</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Compromiso</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="circle-deco"></div>
+    <div class="circle-deco2"></div>
+    <svg class="wavy-lines" width="80" height="100" viewBox="0 0 80 100" fill="none">
+      <path d="M10 10 Q25 25 40 10 Q55 -5 70 10" stroke="white" stroke-width="2" fill="none"/>
+      <path d="M10 30 Q25 45 40 30 Q55 15 70 30" stroke="white" stroke-width="2" fill="none"/>
+      <path d="M10 50 Q25 65 40 50 Q55 35 70 50" stroke="white" stroke-width="2" fill="none"/>
+    </svg>
+    <div class="hero-illustration">
+      <svg width="240" height="360" viewBox="0 0 240 360" fill="none">
+        <!-- Doctor silhouette -->
+        <ellipse cx="120" cy="80" rx="55" ry="60" fill="rgba(255,255,255,0.2)"/>
+        <rect x="55" y="130" width="130" height="180" rx="20" fill="rgba(255,255,255,0.15)"/>
+        <!-- Stethoscope hint -->
+        <path d="M90 150 Q80 170 85 190 Q90 210 110 215 Q130 220 135 200 Q140 180 130 160" stroke="rgba(255,255,255,0.5)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="110" cy="218" r="8" fill="rgba(255,255,255,0.3)"/>
+      </svg>
+    </div>
+    <div class="hero-card-float">
+      <div class="label">Estado de consulta</div>
+      <div class="value"><span class="dot"></span>Aceptando pacientes</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section section-alt" id="sobre">
+  <div class="about-grid">
+    <div class="about-img-block">
+      <div class="about-img-placeholder">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="28" r="18" fill="#7A9E8E" opacity="0.5"/>
+          <path d="M10 75 Q15 50 40 48 Q65 50 70 75" fill="#7A9E8E" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="about-tag">Cardióloga certificada</div>
+    </div>
+    <div class="about-content">
+      <div class="section-label">Sobre la doctora</div>
+      <h2 class="section-title">Dra. <em>Sarah Mitchell</em><br>M.D., FACC</h2>
+      <p class="about-text">
+        Con más de 15 años de experiencia en cardiología clínica, la Dra. Mitchell combina los últimos avances en medicina cardiovascular con un enfoque personalizado hacia cada paciente.
+      </p>
+      <p class="about-text">
+        Graduada con honores de la Universidad de Puerto Rico y especializada en el Johns Hopkins Hospital, su misión es brindar atención de la más alta calidad en un ambiente cálido y de confianza.
+      </p>
+      <ul class="credential-list">
+        <li><span class="cred-icon"></span>M.D. – Universidad de Puerto Rico, Recinto de Ciencias Médicas</li>
+        <li><span class="cred-icon"></span>Residencia en Medicina Interna – Hospital Universitario</li>
+        <li><span class="cred-icon"></span>Fellowship en Cardiología – Johns Hopkins Hospital</li>
+        <li><span class="cred-icon"></span>Miembro del American College of Cardiology (FACC)</li>
+        <li><span class="cred-icon"></span>Certificada por la Junta Americana de Medicina Interna</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="servicios">
+  <div class="section-label">Lo que ofrecemos</div>
+  <h2 class="section-title">Nuestros <em>servicios</em></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🫀</div>
+      <h3>Evaluación cardiovascular</h3>
+      <p>Examen completo del corazón y sistema circulatorio para detección temprana de enfermedades.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Electrocardiograma (ECG)</h3>
+      <p>Prueba no invasiva para evaluar la actividad eléctrica del corazón con resultados inmediatos.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🩺</div>
+      <h3>Consulta preventiva</h3>
+      <p>Evaluación de riesgo cardiovascular y plan de prevención personalizado según tu perfil de salud.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💊</div>
+      <h3>Manejo de hipertensión</h3>
+      <p>Control y tratamiento integral de la presión arterial alta con seguimiento continuo.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔬</div>
+      <h3>Laboratorio clínico</h3>
+      <p>Análisis de sangre especializados: lípidos, glucosa, marcadores cardíacos y más.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <h3>Seguimiento crónico</h3>
+      <p>Acompañamiento a largo plazo para pacientes con condiciones cardíacas crónicas diagnosticadas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & INFO -->
+<section class="section section-alt" id="horarios">
+  <div class="section-label">Planifica tu visita</div>
+  <h2 class="section-title">Horarios y <em>ubicación</em></h2>
+  <div class="hours-grid">
+    <div>
+      <div class="hours-badge">Abierto hoy</div>
+      <table class="hours-table">
+        <div class="hours-row">
+          <span class="day-name">Lunes</span>
+          <span class="day-hours">8:00 am – 5:00 pm</span>
+        </div>
+        <div class="hours-row">
+          <span class="day-name">Martes</span>
+          <span class="day-hours">8:00 am – 5:00 pm</span>
+        </div>
+        <div class="hours-row">
+          <span class="day-name">Miércoles</span>
+          <span class="day-hours">8:00 am – 1:00 pm</span>
+        </div>
+        <div class="hours-row">
+          <span class="day-name">Jueves</span>
+          <span class="day-hours">8:00 am – 5:00 pm</span>
+        </div>
+        <div class="hours-row">
+          <span class="day-name">Viernes</span>
+          <span class="day-hours">8:00 am – 3:00 pm</span>
+        </div>
+        <div class="hours-row">
+          <span class="day-name closed">Sábado</span>
+          <span class="day-hours closed">Cerrado</span>
+        </div>
+        <div class="hours-row">
+          <span class="day-name closed">Domingo</span>
+          <span class="day-hours closed">Cerrado</span>
+        </div>
+      </table>
+    </div>
+    <div class="info-card">
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div class="info-row-content">
+          <div class="info-label">Dirección</div>
+          <div class="info-value">123 Ave. Ponce de León, Suite 401<br>San Juan, PR 00907</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📞</div>
+        <div class="info-row-content">
+          <div class="info-label">Teléfono</div>
+          <div class="info-value">(787) 555-0100</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">✉️</div>
+        <div class="info-row-content">
+          <div class="info-label">Correo electrónico</div>
+          <div class="info-value">consultas@dra-mitchell.com</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🚗</div>
+        <div class="info-row-content">
+          <div class="info-label">Estacionamiento</div>
+          <div class="info-value">Disponible en el edificio.<br>Validación de estacionamiento incluida.</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🏥</div>
+        <div class="info-row-content">
+          <div class="info-label">Seguros aceptados</div>
+          <div class="info-value">Triple-S, MCS, Humana, BlueCross<br>y planes privados. Consultar disponibilidad.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="brand">Dra. Sarah Mitchell · Cardiología</div>
+  <div>© 2025 · San Juan, Puerto Rico</div>
+  <div class="footer-links">
+    <a href="#">Política de privacidad</a>
+    <a href="#">Aviso de HIPAA</a>
+    <a href="/login">Cita</a>
+  </div>
+</footer>
+
+</body>
+</html>

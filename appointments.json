@@ -1,0 +1,55 @@
+[
+  {
+    "id": 1774626040671,
+    "submittedAt": "2026-03-27T15:40:40.671Z",
+    "nombre": "Fulano",
+    "apellido": "DeTal",
+    "telefono": "7872223333",
+    "email": "Detal@gmail.com",
+    "fechaPreferida": "2026-04-30",
+    "tipoConsulta": "Primera consulta",
+    "motivoConsulta": "Testing this form",
+    "status": "pendiente"
+  },
+  {
+    "id": "apt_1774627382306_92212046",
+    "userId": "usr_1774627323981_f3df63a0",
+    "nombre": "Admin istrador",
+    "submittedAt": "2026-03-27T16:03:02.307Z",
+    "fechaPreferida": "2026-04-18",
+    "tipoConsulta": "Consulta de seguimiento",
+    "motivoConsulta": "Seguimiento",
+    "status": "pendiente"
+  },
+  {
+    "id": "apt_1774877367556_def5b18c",
+    "userId": "usr_1774628274238_00a874f2",
+    "nombre": "Admin istrador2",
+    "submittedAt": "2026-03-30T13:29:27.556Z",
+    "fechaPreferida": "2026-03-26",
+    "tipoConsulta": "Evaluación preventiva",
+    "motivoConsulta": null,
+    "status": "cancelada",
+    "cancelledAt": "2026-03-30T13:29:44.563Z"
+  },
+  {
+    "id": "apt_1774877378042_3b0f1901",
+    "userId": "usr_1774628274238_00a874f2",
+    "nombre": "Admin istrador2",
+    "submittedAt": "2026-03-30T13:29:38.042Z",
+    "fechaPreferida": "2026-04-17",
+    "tipoConsulta": "Consulta de seguimiento",
+    "motivoConsulta": null,
+    "status": "pendiente"
+  },
+  {
+    "id": "apt_1778172399344_71463d17",
+    "userId": "usr_1778172347757_b30d2370",
+    "nombre": "Fulano de tal",
+    "submittedAt": "2026-05-07T16:46:39.344Z",
+    "fechaPreferida": "2026-05-22",
+    "tipoConsulta": "Consulta de seguimiento",
+    "motivoConsulta": "seguimiento......",
+    "status": "pendiente"
+  }
+]

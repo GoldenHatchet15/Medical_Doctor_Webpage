@@ -1,0 +1,26 @@
+[
+  {
+    "id": "usr_1774627323981_f3df63a0",
+    "name": "Admin istrador",
+    "email": "admin@gmail.com",
+    "passwordHash": "83cafceddbc8d890b2d7c42501cdef7000d5a1373118b521ae3707889c358205ad5dd73bf7b78bb6f9b4aa4894154dfda8cc3a430c9ee6a6ba1ebdc4c991786d",
+    "salt": "3b6684ab01bb938d46b3e1a2b522b619",
+    "createdAt": "2026-03-27T16:02:04.017Z"
+  },
+  {
+    "id": "usr_1774628274238_00a874f2",
+    "name": "Admin istrador2",
+    "email": "admin2@gmail.com",
+    "passwordHash": "a3c76a3a1cc108393f71fcac27f10431f9b639db1c2828016fd15e6de9fa8062fbee8cb3a360249d55ccd5ff8b7f44fa7bf9bfc8fb61419551f92470f1e73fee",
+    "salt": "d4f3d3189eb3947699e8519c00af75d1",
+    "createdAt": "2026-03-27T16:17:54.263Z"
+  },
+  {
+    "id": "usr_1778172347757_b30d2370",
+    "name": "Fulano de tal",
+    "email": "fulano@mengano.com",
+    "passwordHash": "e7f6e808c3f9ef7f1ece9e459cdb884c3a66b8ec411c3f8721d73102177d0a630b13349089eb3eacc508d24d04f9f247559ed529900e30147c6532c87d1455b9",
+    "salt": "d817da6ccdaf734d73af8299acc272c1",
+    "createdAt": "2026-05-07T16:45:47.795Z"
+  }
+]

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acceder – Dra. Mitchell</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --sage: #7A9E8E;
+    --sage-dark: #4E7A68;
+    --sage-light: #C4D9D1;
+    --gold: #C4965A;
+    --gold-light: #EDD9BB;
+    --text-dark: #2C2820;
+    --text-mid: #5C5248;
+    --text-light: #9C9088;
+    --border: rgba(122,158,142,0.25);
+    --error: #c0392b;
+    --error-bg: #fdf0ee;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, var(--sage-dark) 0%, #3a5e50 50%, #2e4a3e 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .back-link {
+    position: fixed;
+    top: 1.5rem;
+    left: 1.5rem;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: #fff; }
+  .back-link::before { content: '←'; font-size: 1rem; }
+
+  .brand {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+  .brand-name span { color: var(--gold-light); }
+  .brand-sub {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 0.3rem;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 420px;
+    padding: 2.5rem;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.18);
+  }
+
+  .tabs {
+    display: flex;
+    background: var(--cream);
+    border-radius: 50px;
+    padding: 4px;
+    margin-bottom: 2rem;
+  }
+  .tab-btn {
+    flex: 1;
+    border: none;
+    background: none;
+    padding: 0.55rem 1rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--sage-dark);
+    color: #fff;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(78,122,104,0.3);
+  }
+
+  .auth-form { display: flex; flex-direction: column; gap: 1.1rem; }
+  .auth-form.hidden { display: none; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-weight: 500;
+  }
+  .form-group input {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fff;
+  }
+  .form-group input:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(122,158,142,0.12);
+  }
+  .form-group input::placeholder { color: #ccc; }
+
+  .form-error {
+    font-size: 0.83rem;
+    color: var(--error);
+    background: var(--error-bg);
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    display: none;
+  }
+  .form-error.visible { display: block; }
+
+  .submit-btn {
+    background: var(--sage-dark);
+    color: #fff;
+    border: none;
+    padding: 0.85rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 0.3rem;
+  }
+  .submit-btn:hover { background: var(--sage); }
+  .submit-btn:active { transform: scale(0.98); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .form-note {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    text-align: center;
+    margin-top: -0.3rem;
+  }
+</style>
+</head>
+<body>
+
+<a href="/" class="back-link">Volver al sitio</a>
+
+<div class="brand">
+  <div class="brand-name">Dra. <span>Sarah Mitchell</span></div>
+  <span class="brand-sub">Portal de pacientes</span>
+</div>
+
+<div class="card">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="login">Iniciar sesión</button>
+    <button class="tab-btn" data-tab="register">Crear cuenta</button>
+  </div>
+
+  <!-- LOGIN -->
+  <form class="auth-form" id="login-form">
+    <div class="form-group">
+      <label for="login-email">Correo electrónico</label>
+      <input id="login-email" type="email" placeholder="tu@correo.com" autocomplete="email" required>
+    </div>
+    <div class="form-group">
+      <label for="login-password">Contraseña</label>
+      <input id="login-password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+    </div>
+    <div class="form-error" id="login-error"></div>
+    <button type="submit" class="submit-btn" id="login-btn">Iniciar sesión</button>
+    <p class="form-note">¿No tienes cuenta? <a href="#" id="go-register" style="color:var(--sage-dark);">Regístrate aquí</a></p>
+  </form>
+
+  <!-- REGISTER -->
+  <form class="auth-form hidden" id="register-form">
+    <div class="form-group">
+      <label for="reg-name">Nombre completo</label>
+      <input id="reg-name" type="text" placeholder="Ana García" autocomplete="name" required>
+    </div>
+    <div class="form-group">
+      <label for="reg-email">Correo electrónico</label>
+      <input id="reg-email" type="email" placeholder="tu@correo.com" autocomplete="email" required>
+    </div>
+    <div class="form-group">
+      <label for="reg-password">Contraseña</label>
+      <input id="reg-password" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password" required>
+    </div>
+    <div class="form-group">
+      <label for="reg-confirm">Confirmar contraseña</label>
+      <input id="reg-confirm" type="password" placeholder="Repite tu contraseña" autocomplete="new-password" required>
+    </div>
+    <div class="form-error" id="register-error"></div>
+    <button type="submit" class="submit-btn" id="register-btn">Crear cuenta</button>
+    <p class="form-note">¿Ya tienes cuenta? <a href="#" id="go-login" style="color:var(--sage-dark);">Inicia sesión</a></p>
+  </form>
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>

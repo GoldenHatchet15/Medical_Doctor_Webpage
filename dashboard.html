@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard – Dra. Mitchell</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --sage: #7A9E8E;
+    --sage-dark: #4E7A68;
+    --sage-light: #C4D9D1;
+    --gold: #C4965A;
+    --gold-light: #EDD9BB;
+    --text-dark: #2C2820;
+    --text-mid: #5C5248;
+    --text-light: #9C9088;
+    --border: rgba(122,158,142,0.2);
+    --error: #c0392b;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* NAV ───────────────────────────────────────────────────── */
+  nav {
+    background: var(--sage-dark);
+    padding: 0 2.5rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: #fff;
+    text-decoration: none;
+  }
+  .nav-brand span { color: var(--gold-light); }
+  .nav-center {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+  }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+  .nav-greeting {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.75);
+  }
+  .nav-greeting strong { color: #fff; }
+  .btn-logout {
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-logout:hover { background: rgba(255,255,255,0.2); color: #fff; }
+
+  /* MAIN ──────────────────────────────────────────────────── */
+  .main {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 4rem;
+  }
+
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--text-dark);
+  }
+  .page-title em { font-style: italic; color: var(--sage-dark); }
+
+  .btn-new {
+    background: var(--gold);
+    color: #fff;
+    border: none;
+    padding: 0.7rem 1.6rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-new:hover { background: #b8854a; }
+  .btn-new::before { content: '+'; font-size: 1.1rem; font-weight: 300; }
+
+  /* GRID ──────────────────────────────────────────────────── */
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  /* CARD ──────────────────────────────────────────────────── */
+  .card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 1.2rem 1.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card-title {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+
+  /* CALENDAR ──────────────────────────────────────────────── */
+  .cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 1.5rem 0.8rem;
+  }
+  .cal-month {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+  .cal-arrow {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .cal-arrow:hover { background: var(--sage-light); border-color: var(--sage); }
+
+  .cal-grid {
+    padding: 0 1rem 1.2rem;
+  }
+  .cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 0.3rem;
+  }
+  .cal-wd {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--text-light);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 0.3rem 0;
+  }
+  .cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.15s;
+    color: var(--text-dark);
+    gap: 2px;
+  }
+  .cal-day:hover:not(.empty):not(.other-month) { background: var(--sage-light); }
+  .cal-day.empty, .cal-day.other-month { cursor: default; color: #ddd; pointer-events: none; }
+  .cal-day.today {
+    background: var(--sage-dark);
+    color: #fff;
+    font-weight: 500;
+  }
+  .cal-day.today:hover { background: var(--sage); }
+  .cal-day.selected {
+    background: var(--gold-light);
+    color: var(--text-dark);
+    font-weight: 500;
+  }
+  .cal-day.has-apt .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .cal-day.today .dot { background: rgba(255,255,255,0.7); }
+  .cal-day.selected .dot { background: var(--gold); }
+
+  /* APPOINTMENT LIST ──────────────────────────────────────── */
+  .apt-list-card .card-header {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .filter-tabs {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .filter-tab {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 0.3rem 0.8rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-tab.active {
+    background: var(--sage-dark);
+    color: #fff;
+    border-color: var(--sage-dark);
+  }
+
+  .apt-list {
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    max-height: 580px;
+    overflow-y: auto;
+  }
+  .apt-list::-webkit-scrollbar { width: 4px; }
+  .apt-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .apt-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    background: #fff;
+    transition: border-color 0.15s;
+  }
+  .apt-card:hover { border-color: var(--sage-light); }
+  .apt-card.cancelada { opacity: 0.55; }
+
+  .apt-date-badge {
+    background: var(--sage-light);
+    border-radius: 10px;
+    padding: 0.5rem 0.7rem;
+    text-align: center;
+    min-width: 50px;
+    flex-shrink: 0;
+  }
+  .apt-date-day {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--sage-dark);
+    line-height: 1;
+  }
+  .apt-date-mon {
+    font-size: 0.68rem;
+    color: var(--sage-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .apt-info { min-width: 0; }
+  .apt-type {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .apt-meta {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-top: 0.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .status-pill {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .status-pill.pendiente   { background: var(--gold-light);     color: #8a5e28; }
+  .status-pill.confirmada  { background: #d4edda;               color: #2d6a3f; }
+  .status-pill.cancelada   { background: #fde8e8;               color: var(--error); }
+
+  .apt-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+  .btn-edit, .btn-cancel {
+    border: none;
+    border-radius: 8px;
+    padding: 0.3rem 0.7rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    font-weight: 500;
+  }
+  .btn-edit   { background: var(--sage-light); color: var(--sage-dark); }
+  .btn-cancel { background: #fde8e8; color: var(--error); }
+  .btn-edit:hover, .btn-cancel:hover { opacity: 0.75; }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-light);
+  }
+  .empty-state .icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .empty-state p { font-size: 0.9rem; line-height: 1.6; }
+  .empty-state a { color: var(--sage-dark); text-decoration: none; font-weight: 500; }
+
+  /* MODAL ─────────────────────────────────────────────────── */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(44,40,32,0.45);
+    backdrop-filter: blur(4px);
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: #fff;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 460px;
+    padding: 2rem 2.2rem;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.18);
+    animation: slideUp 0.2s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+  .modal-close {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: var(--text-light);
+    cursor: pointer;
+    line-height: 1;
+    padding: 0.2rem;
+  }
+  .modal-close:hover { color: var(--text-dark); }
+
+  .modal-form { display: flex; flex-direction: column; gap: 1rem; }
+  .modal-row  { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .modal-form .form-group label {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .modal-form .form-group input,
+  .modal-form .form-group select,
+  .modal-form .form-group textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s;
+    background: #fff;
+  }
+  .modal-form .form-group select option { background: #fff; }
+  .modal-form .form-group input:focus,
+  .modal-form .form-group select:focus,
+  .modal-form .form-group textarea:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(122,158,142,0.1);
+  }
+  .modal-form .form-group textarea { resize: vertical; min-height: 70px; }
+
+  .modal-error {
+    font-size: 0.83rem;
+    color: var(--error);
+    background: #fdf0ee;
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    display: none;
+  }
+  .modal-error.visible { display: block; }
+
+  .modal-footer {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+  }
+  .btn-save {
+    flex: 1;
+    background: var(--sage-dark);
+    color: #fff;
+    border: none;
+    padding: 0.8rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-save:hover { background: var(--sage); }
+  .btn-save:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-cancel-modal {
+    background: var(--cream);
+    color: var(--text-mid);
+    border: 1px solid var(--border);
+    padding: 0.8rem 1.2rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-cancel-modal:hover { background: var(--sage-light); }
+
+  /* RESPONSIVE ────────────────────────────────────────────── */
+  @media (max-width: 800px) {
+    nav { padding: 0 1.2rem; }
+    .nav-center { display: none; }
+    .main { padding: 1.5rem 1rem 3rem; }
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .modal-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-brand">Dra. <span>Sarah Mitchell</span></a>
+  <span class="nav-center">Dashboard</span>
+  <div class="nav-right">
+    <span class="nav-greeting">Hola, <strong id="user-name">...</strong></span>
+    <button class="btn-logout" id="logout-btn">Salir</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="page-header">
+    <h1 class="page-title">Mis <em>citas</em></h1>
+    <button class="btn-new" id="new-apt-btn">Nueva cita</button>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <!-- CALENDAR -->
+    <div class="card">
+      <div class="cal-nav">
+        <button class="cal-arrow" id="cal-prev">&#8249;</button>
+        <span class="cal-month" id="cal-month-label"></span>
+        <button class="cal-arrow" id="cal-next">&#8250;</button>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-weekdays">
+          <span class="cal-wd">Lu</span>
+          <span class="cal-wd">Ma</span>
+          <span class="cal-wd">Mi</span>
+          <span class="cal-wd">Ju</span>
+          <span class="cal-wd">Vi</span>
+          <span class="cal-wd">Sá</span>
+          <span class="cal-wd">Do</span>
+        </div>
+        <div class="cal-days" id="cal-days"></div>
+      </div>
+    </div>
+
+    <!-- APPOINTMENTS LIST -->
+    <div class="card apt-list-card">
+      <div class="card-header">
+        <span class="card-title" id="apt-list-title">Todas las citas</span>
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all">Todas</button>
+          <button class="filter-tab" data-filter="active">Activas</button>
+          <button class="filter-tab" data-filter="cancelada">Canceladas</button>
+        </div>
+      </div>
+      <div class="apt-list" id="apt-list"></div>
+    </div>
+
+  </div>
+</main>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modal-title">Nueva cita</h2>
+      <button class="modal-close" id="modal-close" aria-label="Cerrar">&times;</button>
+    </div>
+    <form class="modal-form" id="modal-form">
+      <div class="modal-row">
+        <div class="form-group">
+          <label for="m-fecha">Fecha preferida</label>
+          <input id="m-fecha" type="date" required>
+        </div>
+        <div class="form-group">
+          <label for="m-tipo">Tipo de consulta</label>
+          <select id="m-tipo" required>
+            <option value="">Seleccionar...</option>
+            <option value="Primera consulta">Primera consulta</option>
+            <option value="Consulta de seguimiento">Consulta de seguimiento</option>
+            <option value="Resultado de exámenes">Resultado de exámenes</option>
+            <option value="Evaluación preventiva">Evaluación preventiva</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="m-motivo">Notas / Motivo (opcional)</label>
+        <textarea id="m-motivo" placeholder="Describe brevemente el motivo de tu visita..."></textarea>
+      </div>
+      <div class="modal-error" id="modal-error"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel-modal" id="modal-cancel-btn">Cancelar</button>
+        <button type="submit" class="btn-save" id="modal-save-btn">Guardar cita</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
